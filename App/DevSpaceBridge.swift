@@ -203,7 +203,7 @@ enum DevSpaceBridge {
   }
 
   /// Finds the most specific (longest) DevSpace allowedRoot covering `rawProject`
-  /// using strict path-component boundaries (e.g. `/Volumes/SanDisk2` does NOT match `/Volumes/SanDisk`).
+  /// using strict path-component boundaries (e.g. `/Volumes/Workspace2` does NOT match `/Volumes/Workspace`).
   static func matchingRoot(
     for rawProject: String,
     allowedRoots: [String]

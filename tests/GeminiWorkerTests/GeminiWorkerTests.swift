@@ -3621,43 +3621,43 @@ final class GeminiWorkerTests: XCTestCase {
         "url": "https://example.com/path//not-a-comment",
         "workspaces": {
           "allowedRoots": [
-            "/Volumes/SanDisk",
-            "/Volumes/SanDisk/Builds",
+            "/Volumes/Workspace",
+            "/Volumes/Workspace/Builds",
           ],
         },
       }
       """
     let roots = DevSpaceConfig.parseAllowedRoots(fromJSONC: jsonc)
-    XCTAssertEqual(roots, ["/Volumes/SanDisk", "/Volumes/SanDisk/Builds"])
+    XCTAssertEqual(roots, ["/Volumes/Workspace", "/Volumes/Workspace/Builds"])
 
     let stripped = DevSpaceConfig.stripJSONC(jsonc)
     XCTAssertTrue(stripped.contains("https://example.com/path//not-a-comment"))
 
     // Longest-root preference
     let deepMatch = DevSpaceBridge.matchingRoot(
-      for: "/Volumes/SanDisk/Builds/my-app",
+      for: "/Volumes/Workspace/Builds/my-app",
       allowedRoots: roots
     )
-    XCTAssertEqual(deepMatch?.root, "/Volumes/SanDisk/Builds")
-    XCTAssertEqual(deepMatch?.project, "/Volumes/SanDisk/Builds/my-app")
+    XCTAssertEqual(deepMatch?.root, "/Volumes/Workspace/Builds")
+    XCTAssertEqual(deepMatch?.project, "/Volumes/Workspace/Builds/my-app")
 
-    // Exact prefix-component boundary: /Volumes/SanDisk2 MUST NOT match /Volumes/SanDisk
+    // Exact prefix-component boundary: /Volumes/Workspace2 MUST NOT match /Volumes/Workspace
     XCTAssertNil(
       DevSpaceBridge.matchingRoot(
-        for: "/Volumes/SanDisk2/my-app",
-        allowedRoots: ["/Volumes/SanDisk"]
+        for: "/Volumes/Workspace2/my-app",
+        allowedRoots: ["/Volumes/Workspace"]
       )
     )
 
     // Preamble includes open_workspace and anti-recursion instructions
     let wrapped = DevSpaceBridge.devSpaceChatPrompt(
       userPrompt: "Review auth module",
-      project: "/Volumes/SanDisk/Builds/my-app",
-      matchedRoot: "/Volumes/SanDisk/Builds",
+      project: "/Volumes/Workspace/Builds/my-app",
+      matchedRoot: "/Volumes/Workspace/Builds",
       language: "en"
     )
     XCTAssertTrue(wrapped.contains("open_workspace"))
-    XCTAssertTrue(wrapped.contains("/Volumes/SanDisk/Builds/my-app"))
+    XCTAssertTrue(wrapped.contains("/Volumes/Workspace/Builds/my-app"))
     XCTAssertTrue(wrapped.localizedCaseInsensitiveContains("gemini_worker"))
     XCTAssertTrue(wrapped.contains("Review auth module"))
   }
