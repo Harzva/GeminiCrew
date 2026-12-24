@@ -1,0 +1,23 @@
+{
+  "language": "auto",
+  "chat": {
+    "model": "carbon",
+    "thinking": "high"
+  },
+  "task": {
+    "fixed_home": true,
+    "model": "carbon",
+    "folder": null
+  },
+  "custom_models": [],
+  "folders": {},
+  "max_running": 5,
+  "auto_restart_gemini_mb": 3072,
+  "retention_days": 30,
+  "retention_max_jobs": 1000,
+  "queue_expire_seconds": 3600,
+  "check_for_updates": true,
+  "mcp_tools": {
+    "generate_image": true
+  }
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+APP_BIN="${GEMINI_WORKER_BIN:-/Applications/Gemini Worker.app/Contents/MacOS/GeminiWorker}"
+if [ ! -x "$APP_BIN" ]; then
+    echo "Gemini Worker.app not found at: $APP_BIN" >&2
+    echo "Download Gemini Worker.app from GitHub Releases or run: bash scripts/build.sh --ad-hoc && bash scripts/install-app.sh --ad-hoc" >&2
+    exit 1
+fi
+exec "$APP_BIN" "$@"
