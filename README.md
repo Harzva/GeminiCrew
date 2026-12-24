@@ -1,6 +1,16 @@
 # GeminiCrew
 
-> **macOS 专用 · 纯原生单 App（零 Python 依赖 · Bundle ID `io.github.harzva.geminicrew`）** · 基于 MIT 开源项目 [`ginhoor/gemini-worker-mcp`](https://github.com/ginhoor/gemini-worker-mcp) 与 [`vorojar/gemini-ax`](https://github.com/vorojar/gemini-ax) 衍生构建（完整保留两份上游 MIT 许可于 [LICENSE](LICENSE)、[App/LICENSE](App/LICENSE) 及 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)），为官方 **Gemini macOS 桌面客户端** 提供 **DevSpace 三通道调度（`gemini_chat` / `gemini_task` / `gemini_agent`）**、**Your Gemini / 智能体常驻流多气泡合并**、**防递归保护（`GEMINI_WORKER_SUBAGENT=1`）** 与 **Bot Studio 风格 4 皮肤活进度卡（`ui://gemini-worker/card.html`）**。
+> **macOS 专用 · 纯原生单 App（零 Python 依赖 · Bundle ID `io.github.harzva.geminicrew`）** · 仓库：[https://github.com/Harzva/gemini_crew](https://github.com/Harzva/gemini_crew) · 规范：[CREW-SPEC-v1](docs/CREW-SPEC-v1.md) · 文章稿：[geminicrew-wechat-article.md](docs/wechat-article/geminicrew-wechat-article.md)  
+> 基于 MIT 开源项目 [`ginhoor/gemini-worker-mcp`](https://github.com/ginhoor/gemini-worker-mcp) 与 [`vorojar/gemini-ax`](https://github.com/vorojar/gemini-ax) 衍生构建（完整保留两份上游 MIT 许可于 [LICENSE](LICENSE)、[App/LICENSE](App/LICENSE) 及 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)），为官方 **Gemini macOS 桌面客户端** 提供 **DevSpace 三通道调度（`gemini_chat` / `gemini_task` / `gemini_agent`）**、**Your Gemini / 智能体常驻流多气泡合并**、**防递归保护（`GEMINI_WORKER_SUBAGENT=1`）** 与 **Bot Studio 风格 4 皮肤活进度卡（`ui://gemini-worker/card.html`）**。
+
+## GeminiCrew 界面预览（`ui://gemini-worker/card.html`）
+
+| 通道 / 状态 | 预览 |
+| --- | --- |
+| `Chat · DevSpace` 运行中 / 已完成 | ![GeminiCrew Chat DevSpace running](docs/images/geminicrew/01-chat-devspace-running.png) ![GeminiCrew Chat DevSpace done](docs/images/geminicrew/02-chat-devspace-done.png) |
+| `Agent · 常驻流` 运行中 / 多气泡合并完成 | ![GeminiCrew Agent stream running](docs/images/geminicrew/03-agent-stream-running.png) ![GeminiCrew Agent stream done](docs/images/geminicrew/04-agent-stream-done.png) |
+| `Task` 待回复提问卡片 | ![GeminiCrew Task awaiting question](docs/images/geminicrew/05-task-awaiting-question.png) |
+| 4 皮肤对比（`studio` / `kimi` / `rail` / `terminal`） | ![GeminiCrew 4-skin comparison](docs/images/geminicrew/06-skins-comparison.png) |
 
 ## GeminiCrew 三通道与新增能力概览
 
