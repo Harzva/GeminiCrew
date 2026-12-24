@@ -20,7 +20,7 @@ enum MCPAppUI {
 
   static let resourceDefinition: [String: Any] = [
     "uri": panelURI,
-    "name": "Gemini Worker Live Panel",
+    "name": "GeminiCrew Live Panel",
     "description":
       "Live macOS Gemini Worker queue monitor, rolling 5h/weekly usage bars, recent job history, and explicit 2-step UI blocker recovery.",
     "mimeType": mimeType,
@@ -29,7 +29,7 @@ enum MCPAppUI {
 
   static let cardResourceDefinition: [String: Any] = [
     "uri": cardURI,
-    "name": "Gemini Worker Live Card",
+    "name": "GeminiCrew Live Card",
     "description":
       "Compact live inline Gemini Worker progress, 4-skin switcher, awaiting-question notice, and answer card (SEP-1865 MCP App).",
     "mimeType": mimeType,
@@ -40,8 +40,8 @@ enum MCPAppUI {
     "ui": ["resourceUri": panelURI],
     "com.google.antigravity/ui": [
       "entrypoints": [
-        ["type": "aux_pane", "title": "Gemini Worker"],
-        ["type": "global", "title": "Gemini Worker"],
+        ["type": "aux_pane", "title": "GeminiCrew"],
+        ["type": "global", "title": "GeminiCrew"],
       ]
     ],
   ]
@@ -151,7 +151,7 @@ enum MCPAppUI {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Gemini Worker</title>
+<title>GeminiCrew</title>
 <style>
   :root {
     --bg: var(--color-background-primary, #ffffff);
@@ -1035,7 +1035,7 @@ enum MCPAppUI {
       el('div', { class: 'card' },
         el('div', { class: 'row' },
           el('div', { class: 'btn-row' },
-            el('span', { class: 'title' }, 'Gemini Worker'),
+            el('span', { class: 'title' }, 'GeminiCrew'),
             stateBadge(wState),
           ),
           el('div', { class: 'btn-row' },
@@ -1322,7 +1322,7 @@ enum MCPAppUI {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Gemini Worker · Live Card</title>
+<title>GeminiCrew · Live Card</title>
 <style>
 :root {
   color-scheme: light dark;
@@ -2200,7 +2200,7 @@ button:disabled { opacity: 0.45; cursor: default; }
       <span class="brand-mark">
         <span class="status-dot" id="card-dot" data-tone="neutral" aria-hidden="true"></span>
         <span class="progress-ring" id="card-ring" hidden aria-hidden="true"></span>
-        <h1 class="card-title" id="card-title">Gemini Worker</h1>
+        <h1 class="card-title" id="card-title">GeminiCrew</h1>
       </span>
       <span class="pill pill-quiet" id="card-mode-pill" hidden></span>
       <span class="pill pill-quiet" id="card-model-pill" hidden></span>
@@ -2938,7 +2938,7 @@ button:disabled { opacity: 0.45; cursor: default; }
     renderStepper(stepper, job);
 
     const titleEl = document.getElementById('card-title');
-    if (titleEl) titleEl.textContent = isAgentJob(job) ? 'GeminiCrew' : 'Gemini Worker';
+    if (titleEl) titleEl.textContent = 'GeminiCrew';
     modePill.textContent = laneLabel(job);
     modePill.hidden = false;
     const model = String(job.actual_model || job.model || '').trim();

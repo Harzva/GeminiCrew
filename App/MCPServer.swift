@@ -197,7 +197,7 @@ final class MCPServer {
           ],
           "instructions": Self.serverInstructions,
           "serverInfo": [
-            "name": "gemini_worker",
+            "name": "gemini_crew",
             "version": client.clientVersion,
           ],
         ],

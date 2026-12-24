@@ -3983,9 +3983,18 @@ final class GeminiWorkerTests: XCTestCase {
     let client = WorkerClient(dataDir: dir, configURL: cfg, allowLaunch: false)
     let server = MCPServer(client: client)
 
+    let initResp = server.handleRequest(id: 0, method: "initialize", params: [:])
+    let serverInfo = (initResp["result"] as? [String: Any])?["serverInfo"] as? [String: Any]
+    XCTAssertEqual(serverInfo?["name"] as? String, "gemini_crew")
+
     let listResp = server.handleRequest(id: 1, method: "tools/list", params: [:])
     let tools = (listResp["result"] as? [String: Any])?["tools"] as? [[String: Any]] ?? []
     XCTAssertEqual(tools.count, 17)
+    let healthTool = try XCTUnwrap(tools.first { ($0["name"] as? String) == "health_check" })
+    let healthMeta = (healthTool["_meta"] as? [String: Any])?["com.google.antigravity/ui"] as? [String: Any]
+    let entrypoints = healthMeta?["entrypoints"] as? [[String: Any]] ?? []
+    XCTAssertEqual(entrypoints.count, 2)
+    XCTAssertTrue(entrypoints.allSatisfy { ($0["title"] as? String) == "GeminiCrew" })
     let agentTool = try XCTUnwrap(tools.first { ($0["name"] as? String) == "gemini_agent" })
     let uri = ((agentTool["_meta"] as? [String: Any])?["ui"] as? [String: Any])?["resourceUri"] as? String
     XCTAssertEqual(uri, MCPAppUI.cardURI)
@@ -3993,11 +4002,18 @@ final class GeminiWorkerTests: XCTestCase {
     let readResp = server.handleRequest(id: 2, method: "resources/read", params: ["uri": MCPAppUI.cardURI])
     let contents = ((readResp["result"] as? [String: Any])?["contents"] as? [[String: Any]]) ?? []
     let html = contents.first?["text"] as? String ?? ""
+    XCTAssertTrue(html.contains("<title>GeminiCrew · Live Card</title>"))
+    XCTAssertTrue(html.contains("<h1 class=\"card-title\" id=\"card-title\">GeminiCrew</h1>"))
     XCTAssertTrue(html.contains("Agent · 常驻流"))
     XCTAssertTrue(html.contains("送达智能体"))
     XCTAssertTrue(html.contains("智能体处理中"))
     XCTAssertTrue(html.contains("GeminiCrew"))
     XCTAssertFalse(html.localizedCaseInsensitiveContains("linear-gradient"))
     XCTAssertFalse(html.localizedCaseInsensitiveContains("radial-gradient"))
+
+    let panelResp = server.handleRequest(id: 3, method: "resources/read", params: ["uri": MCPAppUI.panelURI])
+    let panelContents = ((panelResp["result"] as? [String: Any])?["contents"] as? [[String: Any]]) ?? []
+    let panelHTML = panelContents.first?["text"] as? String ?? ""
+    XCTAssertTrue(panelHTML.contains("<title>GeminiCrew</title>"))
   }
 }
