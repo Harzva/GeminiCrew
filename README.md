@@ -5,6 +5,20 @@
 
 ## GeminiCrew 界面预览（`ui://gemini-worker/card.html`）
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/geminicrew/crew-cluster-live-dark.svg">
+    <img src="docs/images/geminicrew/crew-cluster-live-light.svg" alt="DotCrew × GeminiCrew 桌面多角色并行进度卡实时预览" width="100%">
+  </picture>
+</p>
+
+<details>
+  <summary>展开交互动图预览（点击芯片展开详情抽屉 · 切换 4 套皮肤 · 完成收起）</summary>
+  <p align="center">
+    <img src="docs/images/geminicrew/crew-cluster-github.gif" alt="DotCrew × GeminiCrew 桌面多角色并行进度卡交互动图" width="100%">
+  </p>
+</details>
+
 | 通道 / 状态 | 预览 |
 | --- | --- |
 | `Chat · DevSpace` 运行中 / 已完成 | ![GeminiCrew Chat DevSpace running](docs/images/geminicrew/01-chat-devspace-running.png) ![GeminiCrew Chat DevSpace done](docs/images/geminicrew/02-chat-devspace-done.png) |

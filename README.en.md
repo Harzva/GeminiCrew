@@ -81,6 +81,22 @@ Cache files under `images/<job_id>/` expire with job history. Local stdio caller
 
 ## Screenshots & Preview
 
+### Live Multi-Role Cluster Progress Card
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/geminicrew/crew-cluster-live-dark.svg">
+    <img src="docs/images/geminicrew/crew-cluster-live-light.svg" alt="DotCrew × GeminiCrew live multi-role cluster progress card preview" width="100%">
+  </picture>
+</p>
+
+<details>
+  <summary>Expand interactive animation (click chip to open drawer · switch 4 skins · complete &amp; fold back)</summary>
+  <p align="center">
+    <img src="docs/images/geminicrew/crew-cluster-github.gif" alt="DotCrew × GeminiCrew multi-role progress card interactive animation" width="100%">
+  </p>
+</details>
+
 ### Multi-Track Parallel CLI, Zero-Token `watch` & Menu-Bar Dropdown
 
 ![CLI Parallel Queue, Zero-Token Watch and Menu Bar Preview](docs/images/cli-menubar-preview.png)

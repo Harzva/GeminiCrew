@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 210" width="840" height="210" role="img" aria-label="DotCrew 与 GeminiCrew 并行进度卡实时状态">
+  <title>DotCrew × GeminiCrew 并行进度卡</title>
+  <defs>
+    <clipPath id="d-bar1-clip">
+      <rect x="18" y="44" width="804" height="68" rx="10"/>
+    </clipPath>
+    <clipPath id="d-bar2-clip">
+      <rect x="18" y="124" width="804" height="68" rx="10"/>
+    </clipPath>
+    <linearGradient id="d-sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(124,108,246,0)"/>
+      <stop offset="35%" stop-color="#8D7FFF" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#8D7FFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="rgba(124,108,246,0)"/>
+    </linearGradient>
+    <radialGradient id="d-glow" cx="18%" cy="0%" r="55%">
+      <stop offset="0%" stop-color="#7C6CF6" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#7C6CF6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    text {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    .hdr-title { font-size: 12px; font-weight: 600; letter-spacing: 0.01em; }
+    .hdr-sub { font-size: 11px; font-weight: 500; }
+    .bar-label { font-size: 12.5px; font-weight: 650; letter-spacing: -0.01em; }
+    .bar-engine { font-size: 10.5px; font-weight: 500; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .chip-name { font-size: 12.5px; font-weight: 600; }
+    .chip-time { font-size: 11px; font-weight: 500; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .bar-meta { font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    .ring-spin {
+      transform-origin: 0px 0px;
+      animation: ringSpin 1.2s linear infinite;
+    }
+    .ring-halo {
+      transform-origin: 0px 0px;
+      animation: ringHalo 1.9s ease-in-out infinite;
+    }
+    .eq-bar {
+      transform-origin: 0px 0px;
+      animation: eqBounce 960ms ease-in-out infinite;
+    }
+    .bar-sweep {
+      animation: barSweep 2.1s ease-in-out infinite;
+    }
+    .status-pulse {
+      animation: dotPulse 1.7s ease-in-out infinite;
+    }
+
+    @keyframes ringSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes ringHalo {
+      0%, 100% { opacity: 0.25; transform: scale(0.92); }
+      50% { opacity: 0.85; transform: scale(1.08); }
+    }
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.28); opacity: 0.58; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes barSweep {
+      0% { transform: translateX(-270px); }
+      100% { transform: translateX(830px); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ring-spin, .ring-halo, .eq-bar, .bar-sweep, .status-pulse {
+        animation: none;
+      }
+      .ring-halo { opacity: 0.45; }
+      .eq-bar { transform: scaleY(0.65); opacity: 0.85; }
+      .bar-sweep { transform: translateX(180px); }
+    }
+  </style>
+
+  <rect x="4" y="4" width="832" height="202" rx="14" fill="#0E1014" stroke="#272B36" stroke-width="1"/>
+  <rect x="4" y="4" width="832" height="202" rx="14" fill="url(#d-glow)"/>
+
+  <g class="card-header">
+    <circle cx="25" cy="24" r="3.8" fill="#8C9BEA"/>
+    <circle cx="34.5" cy="24" r="3.8" fill="#7C6CF6" fill-opacity="0.88"/>
+    <text class="hdr-title" x="46" y="28" fill="#F0F2F7">DotCrew × GeminiCrew</text>
+    <text class="hdr-sub" x="814" y="28" text-anchor="end" fill="#8B95A7">两路并行 · 实时状态</text>
+  </g>
+
+  
+    <g class="cluster-bar">
+      <rect x="18" y="44" width="804" height="68" rx="10" fill="#15171E" stroke="#242834" stroke-width="1"/>
+      <g class="brand-col">
+        <circle class="status-pulse" cx="38" cy="70.5" r="3.2" fill="#8C9BEA" style="animation-delay:-0.55s"/>
+        <text class="bar-label" x="48" y="74.5" fill="#F0F2F7">DotCrew</text>
+        <text class="bar-engine" x="48" y="89.5" fill="#8B95A7">GPT-6.2 Sol</text>
+      </g>
+      
+    <g class="role-chip">
+      <rect x="154" y="56" width="234" height="44" rx="22" fill="#1E222D" stroke="#2B3040" stroke-width="1"/>
+      <g transform="translate(178,78)">
+        <circle class="ring-halo" r="16" fill="none" stroke="rgba(124,108,246,0.38)" stroke-width="1.4" style="animation-delay:0.00s"/>
+        <circle r="13" fill="#25293A" stroke="rgba(124,108,246,0.22)" stroke-width="1.8"/>
+        <g class="ring-spin" style="animation-delay:0.00s">
+          <circle r="13" fill="none" stroke="#7C6CF6" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="34 47.68000000000001"/>
+        </g>
+      </g>
+      <svg x="171.5" y="71.5" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C4BCFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 4 9-4"/></svg>
+      <text class="chip-name" x="201" y="82.5" fill="#F0F2F7">增长与产品架构师</text>
+      <g class="eq-bars" transform="translate(332,83)">
+        <rect class="eq-bar" x="0" y="-10" width="2.2" height="10" rx="1.1" fill="#7C6CF6" style="animation-delay:0ms"/>
+        <rect class="eq-bar" x="4.4" y="-10" width="2.2" height="10" rx="1.1" fill="#7C6CF6" style="animation-delay:160ms"/>
+        <rect class="eq-bar" x="8.8" y="-10" width="2.2" height="10" rx="1.1" fill="#7C6CF6" style="animation-delay:320ms"/>
+      </g>
+      <text class="chip-time" x="374" y="82" text-anchor="end" fill="#8B95A7">45s</text>
+    </g>
+    <g class="role-chip">
+      <rect x="400" y="56" width="234" height="44" rx="22" fill="#1E222D" stroke="#2B3040" stroke-width="1"/>
+      <g transform="translate(424,78)">
+        <circle class="ring-halo" r="16" fill="none" stroke="rgba(124,108,246,0.38)" stroke-width="1.4" style="animation-delay:-0.90s"/>
+        <circle r="13" fill="#25293A" stroke="rgba(124,108,246,0.22)" stroke-width="1.8"/>
+        <g class="ring-spin" style="animation-delay:-0.45s">
+          <circle r="13" fill="none" stroke="#7C6CF6" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="34 47.68000000000001"/>
+        </g>
+      </g>
+      <svg x="417.5" y="71.5" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C4BCFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.2 3 7.8 7 9.5 4-1.7 7-5.3 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      <text class="chip-name" x="447" y="82.5" fill="#F0F2F7">评测方法论红队</text>
+      <g class="eq-bars" transform="translate(578,83)">
+        <rect class="eq-bar" x="0" y="-10" width="2.2" height="10" rx="1.1" fill="#7C6CF6" style="animation-delay:210ms"/>
+        <rect class="eq-bar" x="4.4" y="-10" width="2.2" height="10" rx="1.1" fill="#7C6CF6" style="animation-delay:370ms"/>
+        <rect class="eq-bar" x="8.8" y="-10" width="2.2" height="10" rx="1.1" fill="#7C6CF6" style="animation-delay:530ms"/>
+      </g>
+      <text class="chip-time" x="620" y="82" text-anchor="end" fill="#8B95A7">45s</text>
+    </g>
+      <text class="bar-meta" x="804" y="81" text-anchor="end" fill="#8B95A7">2 角色 · 2 运行中</text>
+      <g clip-path="url(#d-bar1-clip)">
+        <rect x="18" y="110" width="804" height="2" fill="rgba(124,108,246,0.18)"/>
+        <rect class="bar-sweep" x="18" y="110" width="260" height="2" fill="url(#d-sweep)" style="animation-delay:-0.55s"/>
+      </g>
+    </g>
+
+  
+    <g class="cluster-bar">
+      <rect x="18" y="124" width="804" height="68" rx="10" fill="#15171E" stroke="#242834" stroke-width="1"/>
+      <g class="brand-col">
+        <circle class="status-pulse" cx="38" cy="150.5" r="3.2" fill="#7C6CF6" style="animation-delay:-1.35s"/>
+        <text class="bar-label" x="48" y="154.5" fill="#F0F2F7">GeminiCrew</text>
+        <text class="bar-engine" x="48" y="169.5" fill="#8B95A7">Gemini.app</text>
+      </g>
+      
+    <g class="role-chip">
+      <rect x="154" y="136" width="234" height="44" rx="22" fill="#1E222D" stroke="#2B3040" stroke-width="1"/>
+      <g transform="translate(178,158)">
+        <circle class="ring-halo" r="16" fill="none" stroke="rgba(124,108,246,0.38)" stroke-width="1.4" style="animation-delay:-0.17s"/>
+        <circle r="13" fill="#25293A" stroke="rgba(124,108,246,0.22)" stroke-width="1.8"/>
+        <g class="ring-spin" style="animation-delay:-0.35s">
+          <circle r="13" fill="none" stroke="#7C6CF6" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="34 47.68000000000001"/>
+        </g>
+      </g>
+      <svg x="171.5" y="151.5" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#C4BCFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="8,2 13.5,12.5 2.5,12.5"/><circle cx="8" cy="9.2" r="1.6"/></svg>
+      <text class="chip-name" x="201" y="162.5" fill="#F0F2F7">视觉与交互设计师</text>
+      <g class="eq-bars" transform="translate(332,163)">
+        <rect class="eq-bar" x="0" y="-10" width="2.2" height="10" rx="1.1" fill="#7C6CF6" style="animation-delay:120ms"/>
+        <rect class="eq-bar" x="4.4" y="-10" width="2.2" height="10" rx="1.1" fill="#7C6CF6" style="animation-delay:280ms"/>
+        <rect class="eq-bar" x="8.8" y="-10" width="2.2" height="10" rx="1.1" fill="#7C6CF6" style="animation-delay:440ms"/>
+      </g>
+      <text class="chip-time" x="374" y="162" text-anchor="end" fill="#8B95A7">45s</text>
+    </g>
+    <g class="role-chip">
+      <rect x="400" y="136" width="234" height="44" rx="22" fill="#1E222D" stroke="#2B3040" stroke-width="1"/>
+      <g transform="translate(424,158)">
+        <circle class="ring-halo" r="16" fill="none" stroke="rgba(124,108,246,0.38)" stroke-width="1.4" style="animation-delay:-1.07s"/>
+        <circle r="13" fill="#25293A" stroke="rgba(124,108,246,0.22)" stroke-width="1.8"/>
+        <g class="ring-spin" style="animation-delay:-0.80s">
+          <circle r="13" fill="none" stroke="#7C6CF6" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="34 47.68000000000001"/>
+        </g>
+      </g>
+      <svg x="417.5" y="151.5" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#C4BCFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 13H13.75"/><path d="M4.25 10.5V8.2M8 10.5V4.8M11.75 10.5V6.6"/></svg>
+      <text class="chip-name" x="447" y="162.5" fill="#F0F2F7">社区与商业策略官</text>
+      <g class="eq-bars" transform="translate(578,163)">
+        <rect class="eq-bar" x="0" y="-10" width="2.2" height="10" rx="1.1" fill="#7C6CF6" style="animation-delay:330ms"/>
+        <rect class="eq-bar" x="4.4" y="-10" width="2.2" height="10" rx="1.1" fill="#7C6CF6" style="animation-delay:490ms"/>
+        <rect class="eq-bar" x="8.8" y="-10" width="2.2" height="10" rx="1.1" fill="#7C6CF6" style="animation-delay:650ms"/>
+      </g>
+      <text class="chip-time" x="620" y="162" text-anchor="end" fill="#8B95A7">45s</text>
+    </g>
+      <text class="bar-meta" x="804" y="161" text-anchor="end" fill="#8B95A7">2 角色 · 2 运行中</text>
+      <g clip-path="url(#d-bar2-clip)">
+        <rect x="18" y="190" width="804" height="2" fill="rgba(124,108,246,0.18)"/>
+        <rect class="bar-sweep" x="18" y="190" width="260" height="2" fill="url(#d-sweep)" style="animation-delay:-1.35s"/>
+      </g>
+    </g>
+</svg>
